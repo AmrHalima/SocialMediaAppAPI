@@ -1,0 +1,302 @@
+{
+    "info": {
+        "_postman_id": "express-app-routes-v1",
+        "name": "Express App API",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Users",
+            "item": [
+                {
+                    "name": "Get All Users",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users",
+                            "host": ["{{base_url}}"],
+                            "path": ["users"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Sign Up",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/users/signup",
+                            "host": ["{{base_url}}"],
+                            "path": ["users", "signup"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Upsert User (Create or Update)",
+                    "request": {
+                        "method": "PUT",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"John Updated\",\n    \"email\": \"john@example.com\",\n    \"role\": \"admin\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/users/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["users", "1"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Find by Email",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users/by-email?email=john@example.com",
+                            "host": ["{{base_url}}"],
+                            "path": ["users", "by-email"],
+                            "query": [
+                                {
+                                    "key": "email",
+                                    "value": "john@example.com"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get User by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["users", "1"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Posts",
+            "item": [
+                {
+                    "name": "Create Post",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"title\": \"My First Post\",\n    \"content\": \"This is the content of my first post.\",\n    \"userId\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/posts",
+                            "host": ["{{base_url}}"],
+                            "path": ["posts"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Delete Post",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"userId\": 1\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/posts/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["posts", "1"]
+                        },
+                        "description": "Requires userId in body to verify ownership"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Posts with Details",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/posts/details",
+                            "host": ["{{base_url}}"],
+                            "path": ["posts", "details"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Posts with Comment Count",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/posts/comment-count",
+                            "host": ["{{base_url}}"],
+                            "path": ["posts", "comment-count"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "Comments",
+            "item": [
+                {
+                    "name": "Create Bulk Comments",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "[\n    {\n        \"content\": \"Great post!\",\n        \"userId\": 1,\n        \"postId\": 1\n    },\n    {\n        \"content\": \"Interesting read.\",\n        \"userId\": 2,\n        \"postId\": 1\n    }\n]",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/comments",
+                            "host": ["{{base_url}}"],
+                            "path": ["comments"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Update Comment",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"userId\": 1,\n    \"content\": \"Updated comment content\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/comments/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["comments", "1"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Find or Create Comment",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"postId\": 1,\n    \"userId\": 1,\n    \"content\": \"Unique comment content\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/comments/find-or-create",
+                            "host": ["{{base_url}}"],
+                            "path": ["comments", "find-or-create"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Search Comments",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/comments/search?word=Great",
+                            "host": ["{{base_url}}"],
+                            "path": ["comments", "search"],
+                            "query": [
+                                {
+                                    "key": "word",
+                                    "value": "Great"
+                                }
+                            ]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Newest Comments for Post",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/comments/newest/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["comments", "newest", "1"]
+                        }
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Get Comment by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/comments/1",
+                            "host": ["{{base_url}}"],
+                            "path": ["comments", "1"]
+                        }
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:3000",
+            "type": "string"
+        }
+    ]
+}

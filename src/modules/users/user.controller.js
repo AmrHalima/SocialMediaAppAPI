@@ -1,0 +1,10 @@
+import { Router } from "express";
+import * as US from "./user.service.js";
+import { emailExists } from "../../middlewares/emailExists.js";
+const userRouter = Router();
+userRouter.get("/", US.getUsers);
+userRouter.post("/signup", emailExists, US.createUser);
+userRouter.put("/:id", US.createOrUpdateUsingPK);
+userRouter.get("/by-email",US.findByEmail);
+userRouter.get("/:id", US.findbyPKandExcludeRole);
+export default userRouter;
